@@ -8,5 +8,5 @@ Also, as you are working with third party modules, such as VMWare's PowerCLI, yo
 ### Parent/Child Process Solution
 Lets face it. Not every person that will be developing PowerShell scripts will be senior level developer. While we know that this solution isn't "optimally efficient" we also know that the simplicity behind the design might actually solve the problems faster than trying to work through runspace limitations.
 
-
+![](https://github.com/brentblawat/PoshWindowMT/blob/master/window.png)
 We propose a fairly easy solution to the multi-threading 
