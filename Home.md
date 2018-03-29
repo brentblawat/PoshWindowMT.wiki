@@ -8,7 +8,7 @@ Also, as you are working with third party modules, such as VMWare's PowerCLI, yo
 ### Parent/Child Process Solution
 Lets face it, not every engineer that will be developing PowerShell scripts will be senior level developer. While we know that this solution isn't "optimally efficient" we also know that the simplicity behind the design might actually solve the problems faster than trying to work through the runspace limitations. We bring to you, the Parent / Child Process Solution.
 
-![](https://github.com/brentblawat/PoshWindowMT/blob/master/window.png)
+![](https://github.com/brentblawat/PoshWindowMT/blob/master/window1.png)
 We propose a fairly easy solution to the multi-threading. In this method, we leverage a "Parent" PowerShell Window that spawns multiple "children". In this topology you can set a maximum number of threads, or Windows, you want opened at any time. The Parent PowerShell window will spawn new PowerShell Windows up to the total number of allowed threads. Each window will execute a "script block" and process individually. 
 
 With this methodology, each child PowerShell Window has a "Parent Process ID" of the Parent PowerShell Window. The Parent PowerShell Window will then monitor all of processes running on the system that have a Parent Process ID that matches it's own Process id, or $pid. When the count of processes falls below the maximum thread count of 10, it will spawn new PowerShell Windows until it hits the maximum thread count. 
