@@ -13,7 +13,8 @@ We propose a fairly easy solution to the multi-threading. In this method, we lev
 
 With this methodology, each child PowerShell Window has a "Parent Process ID" of the Parent PowerShell Window. The Parent PowerShell Window will then monitor all of processes running on the system that have a Parent Process ID that matches it's own Process id, or $pid. When the count of processes falls below the maximum thread count of 10, it will continue to spawn new PowerShell Windows until it hits the maximum thread count. 
 
-
+![](https://github.com/brentblawat/PoshWindowMT/blob/master/example1.png)
 In the example above the code displayed is just for visual purposes -- it's not complete. The code will start with a foreach loop, that is iterating through different systems in the $ALLSystems array. Assuming there are 1000s of systems, the script will then query the active running processes, leveraging the win32_process WMI class, for the parent id process of the Parent PowerShell Window. If the total count of $activescripts is less than 10, it will skip over the "While loop", and continue to start a new PowerShell process. The script will then loop back to the top of the Foreach loop and repeat the steps for the next system.
-
+![](https://github.com/brentblawat/PoshWindowMT/blob/master/example2.png)
 If the total count of $activescripts is greater than, or equal to 10, the Parent PowerShell Window will enter into the "while loop". In This loop, it will begin by pausing the script, or Start-sleep, for 15 seconds. After 15 seconds, the script will then evaluate the active running processes 
+![](https://github.com/brentblawat/PoshWindowMT/blob/master/example3.png)
